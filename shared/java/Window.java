@@ -421,7 +421,9 @@ public abstract class Window extends RefCounted implements Consumer<Event> {
                 _layer.reconfigure();
             } else if (e instanceof EventWindowResize) {
                 EventWindowResize ee = (EventWindowResize) e;
-                _layer.resize(ee.getContentWidth(), ee.getContentHeight());
+                if (ee.getContentWidth()>=0 && ee.getContentWidth()>=0) {
+                    _layer.resize(ee.getContentWidth(), ee.getContentHeight());
+                }
             } else if (e instanceof EventFrame) {
                 _layer.frame();
             }
